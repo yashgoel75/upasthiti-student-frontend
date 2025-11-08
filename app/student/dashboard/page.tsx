@@ -28,8 +28,7 @@ import {
   PieChart,
   Table,
 } from "lucide-react";
-import "../page.css";
-import logo from "../../public/assets/upasthiti-logo.png";
+import "../../page.css";
 
 interface Student {
   studentId: string;
@@ -110,7 +109,7 @@ export default function Dashboard() {
     setIsUploadingImage(true);
     try {
       const imageUrl = await uploadProfilePicture(file);
-      const res = await axios.patch("http://localhost:8080/api/user", {
+      const res = await axios.patch("http://localhost:8080/api/student", {
         uid: user.uid,
         updates: { profilePicture: imageUrl },
       });
@@ -180,76 +179,6 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex bg-gray-50 inter-normal">
-      {/* Mobile Sidebar Overlay */}
-      {isSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-        fixed lg:static inset-y-0 left-0 z-50
-        w-72 lg:w-[22%] 
-        bg-white border-r border-gray-200 
-        flex flex-col justify-between p-4 lg:p-8 
-        lg:mx-2 lg:my-2 lg:rounded-3xl shadow-sm
-        transform transition-transform duration-300 ease-in-out
-        max-h-screen
-        ${
-          isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        }
-      `}
-      >
-        <div>
-          {/* Close button for mobile */}
-          <button
-            className="lg:hidden absolute top-4 right-4 p-2 rounded-lg hover:bg-gray-100"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          <div className="flex justify-center mb-10">
-            <Image src={logo} width={160} alt="logo" />
-          </div>
-          <div className="text-left space-y-8">
-            <div>
-              <p className="text-xs font-semibold mb-4 text-gray-500 uppercase tracking-wider">
-                Main Menu
-              </p>
-              <ul className="space-y-2">
-                {menuItems.map((item) => (
-                  <li
-                    key={item.label}
-                    className={`
-                      px-4 py-2.5 rounded-lg font-medium cursor-pointer
-                      flex items-center gap-3
-                      ${
-                        item.active
-                          ? "bg-red-500 text-white"
-                          : "text-gray-700 hover:bg-gray-100"
-                      }
-                    `}
-                  >
-                    <item.icon className="w-5 h-5" />
-                    <span>{item.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-        <button
-          onClick={handleLogout}
-          className="px-4 py-2.5 rounded-lg text-red-500 font-medium text-left hover:bg-red-50 cursor-pointer flex items-center gap-3"
-        >
-          <LogOut className="w-5 h-5" />
-          <span>Log Out</span>
-        </button>
-      </aside>
 
       {/* Main Content */}
       <main className="flex-1 p-4 lg:p-8 min-h-screen overflow-auto max-h-screen">
