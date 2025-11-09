@@ -148,16 +148,6 @@ export default function Dashboard() {
     return greetings[currentTime] || "Hey";
   };
 
-  const handleLogout = async () => {
-    try {
-      await signOut(getAuth());
-      setUser(null);
-      router.replace("/auth/login");
-    } catch (err) {
-      console.error("Logout error:", err);
-    }
-  };
-
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
@@ -179,9 +169,8 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen flex bg-gray-50 inter-normal">
-
       {/* Main Content */}
-      <main className="flex-1 p-4 lg:p-8 min-h-screen overflow-auto max-h-screen">
+      <main className="flex-1 p-4 lg:p-8">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6 lg:mb-8">
           {/* Mobile menu button */}
@@ -280,15 +269,24 @@ export default function Dashboard() {
           {" "}
           <div className="justify-between w-full items-center m-auto my-5 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-4 lg:gap-6">
             <div className="bg-white border-2 border-gray-200 rounded-xl p-4 lg:p-6 text-center hover:border-red-500 hover:shadow-md transition-all cursor-pointer">
-              <div><div>Current Semester</div><div></div></div>
+              <div>
+                <div>Current Semester</div>
+                <div></div>
+              </div>
             </div>
             <div className="bg-white border-2 border-gray-200 rounded-xl p-4 lg:p-6 text-center hover:border-red-500 hover:shadow-md transition-all cursor-pointer">
               {" "}
-              <div><div>Current CGPA</div><div></div></div>
+              <div>
+                <div>Current CGPA</div>
+                <div></div>
+              </div>
             </div>
             <div className="bg-white border-2 border-gray-200 rounded-xl p-4 lg:p-6 text-center hover:border-red-500 hover:shadow-md transition-all cursor-pointer">
               {" "}
-              <div><div>Overall Attendance</div><div></div></div>
+              <div>
+                <div>Overall Attendance</div>
+                <div></div>
+              </div>
             </div>
           </div>
         </section>
