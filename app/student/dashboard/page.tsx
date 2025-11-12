@@ -109,7 +109,7 @@ export default function Dashboard() {
     setIsUploadingImage(true);
     try {
       const imageUrl = await uploadProfilePicture(file);
-      const res = await axios.patch("http://localhost:8080/api/student", {
+      const res = await axios.patch("https://upasthiti-backend-production.up.railway.app/api/student", {
         uid: user.uid,
         updates: { profilePicture: imageUrl },
       });
@@ -159,7 +159,7 @@ export default function Dashboard() {
   const fetchUserDetails = async (uid: string) => {
     try {
       const res = await axios.get(
-        `http://localhost:8080/api/student?uid=${uid}`
+        `https://upasthiti-backend-production.up.railway.app/api/student?uid=${uid}`
       );
       setStudentData(res.data.data[0]);
     } catch (error: unknown) {

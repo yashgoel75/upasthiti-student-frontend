@@ -15,19 +15,35 @@ import {
 } from "lucide-react";
 import logo from "../../public/assets/upasthiti-logo.png";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { getAuth, signOut } from "firebase/auth";
 
 export default function StudentLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const router = useRouter();
+  const handleLogout = async () => {
+    try {
+      await signOut(getAuth());
+      localStorage.clear();
+      router.replace("/auth/login");
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
+  };
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const pathname = usePathname();
 
   const menuItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/student/dashboard" },
-    { icon: PieChart, label: "Attendance Overview", href: "/student/attendance" },
+    {
+      icon: PieChart,
+      label: "Attendance Overview",
+      href: "/student/attendance",
+    },
     { icon: BarChart3, label: "Semester Overview", href: "/student/semester" },
     { icon: Calendar, label: "Holidays", href: "/student/holidays" },
     { icon: Table, label: "Time Table", href: "/student/timetable" },
@@ -83,7 +99,10 @@ export default function StudentLayout({
           </ul>
         </div>
 
-        <button className="px-4 py-2.5 rounded-lg text-red-500 font-medium text-left hover:bg-red-50 cursor-pointer flex items-center gap-3">
+        <button
+          onClick={handleLogout}
+          className="px-4 py-2.5 rounded-lg text-red-500 font-medium text-left hover:bg-red-50 cursor-pointer flex items-center gap-3"
+        >
           <LogOut className="w-5 h-5" />
           <span>Log Out</span>
         </button>
