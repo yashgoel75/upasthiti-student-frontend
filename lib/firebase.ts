@@ -2,12 +2,13 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAbcTG6pApsXd7vN-4kkCeanGksDIx2rwU",
-  authDomain: "upasthiti-155fd.firebaseapp.com",
-  projectId: "upasthiti-155fd",
-  storageBucket: "upasthiti-155fd.firebasestorage.app",
-  messagingSenderId: "330453900881",
-  appId: "1:330453900881:web:a35234564eead218a22270"
+  apiKey: "AIzaSyA2vLSRtS-TF2K1eK5-7Fr-jx9J0nDqmCU",
+  authDomain: "upasthiti-student.firebaseapp.com",
+  projectId: "upasthiti-student",
+  storageBucket: "upasthiti-student.firebasestorage.app",
+  messagingSenderId: "816837463305",
+  appId: "1:816837463305:web:86eeac3c6d2d84c92917d8",
+  measurementId: "G-HRXE00F09W"
 };
 
 const app = initializeApp(firebaseConfig);
